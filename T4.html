@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 4 - Data Diri & CRUD JavaScript (Desktop Version)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="desktop-container">
+        
+        <div class="profile-card">
+            <div class="profile-header-flex">
+                <div class="profile-avatar-container">
+                    <img src="img/SAYA.jpg" alt="Foto Marsya" class="profile-img" onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';">
+                    <div id="avatar-fallback" class="profile-avatar-placeholder" style="display: none;">MP</div>
+                </div>
+                <div class="profile-text">
+                    <h1>Marsya Putra</h1>
+                    <p class="status">Calon Engineer | Teknik Informatika 4E</p>
+                    <p class="npm">NPM: 243510114</p>
+                </div>
+            </div>
+            <div class="profile-bio">
+                <p>"Sedang mendalami pengembangan perangkat lunak, fokus pada C++, Python, JavaScript, SQL, dan UI/UX Prototyping."</p>
+            </div>
+        </div>
+
+        <div class="desktop-grid-layout">
+            
+            <div class="content-box form-section">
+                <h3 id="form-title"><span class="accent-text">✦</span> Tambah Rekam Jejak</h3>
+                
+                <input type="hidden" id="edit-index">
+                
+                <form id="portfolio-form" style="margin-top: 15px;" onsubmit="simpanData(event)">
+                    <div class="form-group">
+                        <label>Nama Proyek / Aktivitas</label>
+                        <input type="text" id="nama_proyek" required placeholder="Aplikasi Antrean / Prototyping Figma">
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <input type="text" id="kategori" required placeholder="Web Development / UI/UX / AI">
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi Singkat</label>
+                        <textarea id="deskripsi" rows="4" required placeholder="Jelaskan secara singkat mengenai proyek atau pencapaian ini..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="btn-submit" class="btn-submit">Simpan Karya</button>
+                        <button type="button" id="btn-batal" class="btn-batal" style="display: none;" onclick="resetForm()">Batal</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="content-box table-section">
+                <h3><span class="accent-text">✦</span> Daftar Pencapaian & Proyek</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 8%;">No</th>
+                                <th style="width: 27%;">Nama Proyek</th>
+                                <th style="width: 23%;">Kategori</th>
+                                <th style="width: 27%;">Deskripsi</th>
+                                <th style="width: 15%;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-tabel-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div> </div>
+
+    <script>
+        // Membaca data dari LocalStorage browser agar data tetap tersimpan saat di-refresh
+        let daftarPortofolio = JSON.parse(localStorage.getItem('portofolio_data')) || [
+            {
+                nama_proyek: "Sistem Antrean Pintar",
+                kategori: "Web Development",
+                deskripsi: "Web aplikasi untuk manajemen bimbingan dosen dan mahasiswa secara real-time."
+            },
+            {
+                nama_proyek: "Desain Prototype UI/UX",
+                kategori: "UI/UX Design",
+                deskripsi: "Rancangan antarmuka aplikasi pengaduan masyarakat menggunakan Figma."
+            }
+        ];
+
+        // 1. FUNGSI TAMPILKAN DATA (READ)
+        function tampilkanData() {
+            const tbody = document.getElementById('data-tabel-body');
+            tbody.innerHTML = '';
+
+            if (daftarPortofolio.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#79798c; padding: 30px;">Belum ada rekam jejak. Silakan tambah data di kolom form.</td></tr>`;
+                return;
+            }
+
+            daftarPortofolio.forEach((data, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td style="font-weight: 600; color: #fff;">${escapeHTML(data.nama_proyek)}</td>
+                    <td><span class="badge-kategori">${escapeHTML(data.kategori)}</span></td>
+                    <td style="color: #a0a0ba; font-size: 0.9rem; line-height: 1.4;">${escapeHTML(data.deskripsi)}</td>
+                    <td>
+                        <button onclick="editData(${index})" class="action-btn edit-link">Edit</button>
+                        <button onclick="hapusData(${index})" class="action-btn delete-link">Hapus</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // Set data ke LocalStorage
+            localStorage.setItem('portofolio_data', JSON.stringify(daftarPortofolio));
+        }
+
+        // 2. FUNGSI TAMBAH & EDIT (CREATE & UPDATE)
+        function simpanData(event) {
+            event.preventDefault();
+
+            const index = document.getElementById('edit-index').value;
+            const nama = document.getElementById('nama_proyek').value;
+            const kat = document.getElementById('kategori').value;
+            const desk = document.getElementById('deskripsi').value;
+
+            const dataBaru = { nama_proyek: nama, kategori: kat, deskripsi: desk };
+
+            if (index === "") {
+                daftarPortofolio.push(dataBaru); // Tambah Baru
+            } else {
+                daftarPortofolio[index] = dataBaru; // Update Data Lama
+            }
+
+            resetForm();
+            tampilkanData();
+        }
+
+        // Memicu form masuk ke mode Edit data
+        function editData(index) {
+            document.getElementById('form-title').innerHTML = `<span class="accent-text">✦</span> Edit Rekam Jejak`;
+            document.getElementById('edit-index').value = index;
+            document.getElementById('nama_proyek').value = daftarPortofolio[index].nama_proyek;
+            document.getElementById('kategori').value = daftarPortofolio[index].kategori;
+            document.getElementById('deskripsi').value = daftarPortofolio[index].deskripsi;
+
+            document.getElementById('btn-submit').innerText = "Update Karya";
+            document.getElementById('btn-batal').style.display = "inline-block";
+        }
+
+        // 3. FUNGSI HAPUS DATA (DELETE)
+        function hapusData(index) {
+            if (confirm("Apakah Anda yakin ingin menghapus data proyek ini?")) {
+                daftarPortofolio.splice(index, 1);
+                resetForm();
+                tampilkanData();
+            }
+        }
+
+        // Fungsi Reset Form
+        function resetForm() {
+            document.getElementById('form-title').innerHTML = `<span class="accent-text">✦</span> Tambah Rekam Jejak`;
+            document.getElementById('portfolio-form').reset();
+            document.getElementById('edit-index').value = "";
+            document.getElementById('btn-submit').innerText = "Simpan Karya";
+            document.getElementById('btn-batal').style.display = "none";
+        }
+
+        // Fitur keamanan karakter HTML
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // Inisialisasi awal data saat pertama kali dijalankan
+        tampilkanData();
+    </script>
+</body>
+</html>

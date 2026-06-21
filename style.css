@@ -1,0 +1,249 @@
+/* SYSTEM RESET & MAIN RULES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #0b0b0e;
+    color: #e2e2e9;
+    padding: 30px 25px;
+    line-height: 1.5;
+}
+
+/* CONTAINER UTAMA MENYESUAIKAN LAYAR DESKTOP LEBAR */
+.desktop-container {
+    max-width: 1280px; 
+    margin: 0 auto;
+}
+
+/* HEADER CARD DATA DIRI (MEMANJANG PENUH) */
+.profile-card {
+    background: #13131a;
+    border: 1px solid #22222f;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.profile-header-flex {
+    display: table;
+    width: 100%;
+    border-bottom: 1px solid #22222f;
+    padding-bottom: 20px;
+}
+
+.profile-avatar-container {
+    display: table-cell;
+    width: 90px;
+    vertical-align: middle;
+}
+
+.profile-img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #00b4d8;
+    box-shadow: 0 0 15px rgba(0, 180, 216, 0.4);
+}
+
+.profile-avatar-placeholder {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #00b4d8;
+    color: #0b0b0e;
+    display: block;
+    line-height: 80px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    border: 3px solid #00b4d8;
+}
+
+.profile-text {
+    display: table-cell;
+    vertical-align: middle;
+    padding-left: 20px;
+}
+
+.profile-text h1 {
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+.profile-text .status {
+    color: #00b4d8;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 2px;
+}
+
+.profile-text .npm {
+    color: #79798c;
+    font-size: 0.9rem;
+}
+
+.profile-bio {
+    margin-top: 15px;
+    font-style: italic;
+    color: #94a3b8;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+/* DETIL TATA LETAK DESKTOP GRID (2 KOLOM: KIRI - KANAN) */
+.desktop-grid-layout {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.content-box {
+    background: #13131a;
+    border: 1px solid #22222f;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+/* Pembagian Lebar Kolom */
+.form-section {
+    display: table-cell;
+    width: 32%; /* Mengalokasikan 32% area untuk form input */
+    vertical-align: top;
+}
+
+.table-section {
+    display: table-cell;
+    width: 68%; /* Mengalokasikan 68% area sisa untuk tabel desktop */
+    vertical-align: top;
+    padding-left: 25px; /* Memberi jarak pemisah antar kolom */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Bungkus khusus box tabel di kolom kanan */
+.table-section .table-responsive {
+    background: #13131a;
+    border: 1px solid #22222f;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    margin-top: 15px;
+}
+
+.accent-text {
+    color: #00b4d8;
+}
+
+/* INPUT FORM STYLE */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: #1c1c24;
+    border: 1px solid #2d2d3d;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #00b4d8;
+}
+
+.form-actions {
+    margin-top: 15px;
+}
+
+.btn-submit {
+    background: #00b4d8;
+    color: #0b0b0e;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.btn-batal {
+    background: #2d2d3d;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-left: 8px;
+}
+
+/* TABEL DATA STYLE */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #22222f;
+}
+
+.data-table th {
+    background: #1c1c24;
+    color: #00b4d8;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.data-table tr:hover {
+    background: rgba(255, 255, 255, 0.01);
+}
+
+/* BADGE KATEGORI */
+.badge-kategori {
+    background: rgba(0, 180, 216, 0.12);
+    color: #00b4d8;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* BUTTONS EDIT & HAPUS */
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.edit-link { color: #ffb86c; }
+.delete-link { color: #ff5555; }
+.action-btn:hover { text-decoration: underline; }
